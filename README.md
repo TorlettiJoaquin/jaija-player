@@ -21,9 +21,12 @@ Requisitos: Windows 10 u 11 (64 bits).
 - Después de abrirla una vez, aparece en el **menú Inicio**: buscala con la lupa escribiendo "JAIJA Player".
 - **Click izquierdo** en el ícono: si suena algo, el mini reproductor; si no, la ventana.
 - **Click derecho**: menú, incluida **Configuración…**
-- **Ctrl + Alt + M**: muestra u oculta el mini desde cualquier lado.
+- **Ctrl + Alt + M**: muestra u oculta el mini desde cualquier lado. En Configuración podés elegir otros atajos (flotante, play/pausa, siguiente, anterior).
+- **Teclas multimedia** del teclado o auriculares y el control de Windows con título y portada.
+- **Retomar donde quedaste**: al abrir vuelve al último video o tema, en pausa y en el mismo segundo.
+- **Pausar más tarde** (menú del ícono): en 15, 30, 60 o 90 minutos, o al terminar el tema o video.
 - En el mini, **click en una parte vacía** muestra lo que viene después; mantené apretado para moverlo.
-- **YouTube**: solo el video al reproducir, y video flotante siempre arriba.
+- **YouTube**: solo el video al reproducir, y video flotante (recuerda su lugar en cada pantalla; siempre arriba o no, a elección).
 - **Spotify**, **Crunchyroll** y **Netflix**: los reproductores web oficiales, con tu cuenta, en la misma ventana (se elige desde el menú del ícono).
 - **Importar sesiones** de Chrome o Brave (Spotify, Crunchyroll y Netflix) desde Configuración, con un conector propio que solo ve esos sitios y solo pasa lo que elegís. Nada sale de tu PC.
 
@@ -35,6 +38,6 @@ La app se actualiza sola: busca versiones nuevas cada 6 horas y se instala cuand
 
 ## Estadísticas de uso
 
-JAIJA Player manda estadísticas **anónimas** de uso a [Aptabase](https://aptabase.com) (servidores en la Unión Europea): versión, versión de Windows, minutos de uso por servicio y qué funciones se usan (mini, flotante, importador). **Nunca** manda qué ves o escuchás, direcciones, cuentas, cookies ni ningún identificador de la persona o de la PC. Se puede apagar en **Configuración → Ahorro de recursos**, y el botón **Ver** muestra exactamente lo que se envía.
+JAIJA Player manda estadísticas **anónimas** de uso a [Aptabase](https://aptabase.com) (servidores en la Unión Europea): versión, versión de Windows, minutos de uso por servicio, qué funciones se usan (mini, flotante, importador), cuánta memoria y CPU usa la app, y avisos de error. Para contar cuántas personas la usan, cada PC manda un número al azar que **cambia todos los meses**. **Nunca** manda qué ves o escuchás, direcciones, cuentas, cookies ni nada que identifique a la persona o a la PC. Se puede apagar en **Configuración → Ahorro de recursos**, y el botón **Ver** muestra exactamente lo que se envía.
 
 JAIJA Player no está afiliado a YouTube, Google, Spotify, Crunchyroll ni Netflix. Las marcas pertenecen a sus dueños.
