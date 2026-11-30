@@ -24,7 +24,7 @@ Requisitos: Windows 10 u 11 (64 bits).
 - **Ctrl + Alt + M**: muestra u oculta el mini desde cualquier lado. En Configuración podés elegir otros atajos (flotante, play/pausa, siguiente, anterior).
 - **Teclas multimedia** del teclado o auriculares y el control de Windows con título y portada.
 - **Retomar donde quedaste**: al abrir vuelve al último video o tema, en pausa y en el mismo segundo.
-- **Estado en Discord** (opcional, en Configuración): tus amigos ven qué escuchás o mirás.
+- **Estado en Discord**: tus amigos ven qué escuchás o mirás (se apaga en Configuración).
 - **Pausar más tarde** (menú del ícono): en 15, 30, 60 o 90 minutos, o al terminar el tema o video.
 - En el mini, **click en una parte vacía** muestra lo que viene después; mantené apretado para moverlo.
 - **YouTube**: solo el video al reproducir, y video flotante (recuerda su lugar en cada pantalla; siempre arriba o no, a elección).
