@@ -33,4 +33,8 @@ La app se actualiza sola: busca versiones nuevas cada 6 horas y se instala cuand
 
 ---
 
+## Estadísticas de uso
+
+JAIJA Player manda estadísticas **anónimas** de uso a [Aptabase](https://aptabase.com) (servidores en la Unión Europea): versión, versión de Windows, minutos de uso por servicio y qué funciones se usan (mini, flotante, importador). **Nunca** manda qué ves o escuchás, direcciones, cuentas, cookies ni ningún identificador de la persona o de la PC. Se puede apagar en **Configuración → Ahorro de recursos**, y el botón **Ver** muestra exactamente lo que se envía.
+
 JAIJA Player no está afiliado a YouTube, Google, Spotify, Crunchyroll ni Netflix. Las marcas pertenecen a sus dueños.
