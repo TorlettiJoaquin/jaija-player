@@ -29,7 +29,7 @@ Requisitos: Windows 10 u 11 (64 bits).
 
 ## Actualizaciones
 
-La app se actualiza sola: busca versiones nuevas cada 6 horas y se instala cuando no está sonando nada. Se puede desactivar en Configuración.
+La app se actualiza sola: busca versiones nuevas cada 6 horas y se instala cuando no está sonando nada.
 
 ---
 
