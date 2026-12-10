@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAIJA Player · Descargar</title>
+<meta name="description" content="Tus servicios de música y video en una app liviana al lado del reloj de Windows: YouTube Music, YouTube, Netflix, Crunchyroll, Twitch y Flow.">
+<meta name="theme-color" content="#0a0514">
+<meta property="og:title" content="JAIJA Player">
+<meta property="og:description" content="Música y video en una app liviana al lado del reloj de Windows.">
+<meta property="og:image" content="icono.png">
+<link rel="icon" href="icono.png">
+<style>
+  @font-face { font-family: Sora; src: url(web/sora-latin-300-normal.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: Sora; src: url(web/sora-latin-500-normal.woff2) format('woff2'); font-weight: 500 700; font-display: swap; }
+  @font-face { font-family: Unbounded; src: url(web/unbounded-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  :root { --morado: #8b5cf6; --dorado: #eabe5a; --negro: #0a0514; --blanco: #f7f3ff; --sub: #b9acd9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--negro); color-scheme: dark; scroll-behavior: smooth; }
+  body { font: 300 16px/1.6 Sora, "Segoe UI", system-ui, sans-serif; color: var(--blanco); overflow-x: hidden; }
+  body::before, body::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(80px); pointer-events: none; animation: deriva 28s ease-in-out infinite alternate; }
+  body::before { width: 70vmax; height: 70vmax; left: -25vmax; top: -30vmax; background: radial-gradient(circle, rgba(139,92,246,.55), rgba(109,40,217,.18) 55%, transparent 70%); }
+  body::after { width: 55vmax; height: 55vmax; right: -22vmax; bottom: -25vmax; background: radial-gradient(circle, rgba(234,190,90,.28), rgba(168,85,247,.16) 55%, transparent 72%); animation-duration: 36s; animation-direction: alternate-reverse; }
+  @keyframes deriva { to { transform: translate(6vmax, 5vmax) scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { body::before, body::after, .gota { animation: none !important; } }
+  .ancho { width: min(1080px, 92vw); margin: 0 auto; }
+  .vidrio { background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 60%, rgba(139,92,246,.07)); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 24px; -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 40px rgba(0,0,0,.35); }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .marca { display: flex; align-items: center; gap: 12px; font: 600 18px Unbounded, Sora, sans-serif; text-decoration: none; color: inherit; }
+  .marca img { width: 40px; height: 40px; }
+  .marca b { color: var(--dorado); font-weight: 600; }
+  nav a.chico { color: var(--sub); text-decoration: none; font-size: 14px; }
+  nav a.chico:hover { color: var(--blanco); }
+  header.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+  @media (max-width: 820px) { header.hero { grid-template-columns: 1fr; text-align: center; } .acciones { justify-content: center; } .panal { order: -1; max-width: 320px; margin: 0 auto; } }
+  h1 { font: 600 clamp(36px, 6vw, 64px)/1.05 Unbounded, Sora, sans-serif; letter-spacing: -.01em; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #c4a3ff, var(--dorado)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bajada { margin: 20px 0 30px; font-size: 18px; color: #ddd3f7; max-width: 560px; }
+  @media (max-width: 820px) { .bajada { margin-left: auto; margin-right: auto; } }
+  .acciones { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .boton { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font: 600 16px Sora, sans-serif; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+  .boton:active { transform: scale(.97); }
+  .principal { color: #2b1702; background: linear-gradient(135deg, #f8dd94, #d4a23d); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 30px rgba(234,190,90,.35); }
+  .principal:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 40px rgba(234,190,90,.5); transform: translateY(-1px); }
+  .principal svg { width: 20px; height: 20px; }
+  .secundario { color: var(--blanco); border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); }
+  .secundario:hover { background: rgba(255,255,255,.12); }
+  .detalle { margin-top: 14px; font-size: 13px; color: var(--sub); }
+  .panal { position: relative; aspect-ratio: 1; }
+  .panal svg { width: 100%; height: 100%; overflow: visible; }
+  .gota { animation: flota 6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes flota { to { transform: translate(0, -8px) scale(1.02); } }
+  section { padding: 60px 0; }
+  h2 { font: 600 clamp(24px, 3.4vw, 34px)/1.15 Unbounded, Sora, sans-serif; margin-bottom: 10px; }
+  .sub { color: var(--sub); margin-bottom: 34px; }
+  .servicios { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  @media (max-width: 820px) { .servicios { justify-content: center; } }
+  .servicios span { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .func { padding: 24px; }
+  .func .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(167,119,255,.9), rgba(109,40,217,.85)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(139,92,246,.4); }
+  .func .ico svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .func h3 { font: 600 17px Sora, sans-serif; margin-bottom: 6px; }
+  .func p { color: #cfc4ea; font-size: 14.5px; }
+  .pasos { counter-reset: paso; display: grid; gap: 14px; }
+  .paso { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 20px 22px; align-items: start; }
+  .paso::before { counter-increment: paso; content: counter(paso); width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px;
+    font: 600 20px Unbounded, sans-serif; color: #2b1702; background: linear-gradient(135deg, #f8dd94, #d4a23d); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+  .paso b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .paso p { color: #cfc4ea; font-size: 14.5px; }
+  .paso kbd { font: 500 12px Sora, sans-serif; padding: 1px 7px; border-radius: 6px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); white-space: nowrap; }
+  details { padding: 18px 22px; }
+  details + details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; color: var(--dorado); font: 600 18px Unbounded, sans-serif; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin-top: 10px; color: #cfc4ea; font-size: 14.5px; }
+  footer { padding: 40px 0 60px; color: var(--sub); font-size: 13px; text-align: center; }
+  footer a { color: var(--sub); }
+  .final { text-align: center; padding: 48px 24px; }
+  .final .acciones { justify-content: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="ancho">
+  <nav>
+    <a class="marca" href="#"><img src="icono.png" alt=""><span>JAIJA <b>Player</b></span></a>
+    <a class="chico" href="#instalar">Cómo instalar</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Tu música y tus series, <em>al lado del reloj.</em></h1>
+      <p class="bajada">JAIJA Player junta tus servicios en una app liviana para Windows: un mini reproductor de vidrio, video flotante encima de todo y nada de pestañas del navegador.</p>
+      <div class="acciones">
+        <a class="boton principal" id="descargar" href="descargas/JAIJA-Player.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+          Descargar gratis
+        </a>
+        <a class="boton secundario" href="#instalar">Cómo instalar</a>
+      </div>
+      <p class="detalle" id="version">Windows 10 y 11 · 64 bits · se actualiza sola</p>
+      <div class="servicios"><span>YouTube Music</span><span>YouTube</span><span>Netflix</span><span>Crunchyroll</span><span>Twitch</span><span>Flow</span><span>Spotify</span></div>
+    </div>
+    <div class="panal" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="g" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#b48cff"/><stop offset=".45" stop-color="#6d28d9"/><stop offset="1" stop-color="#1a0836"/></radialGradient>
+          <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#eabe5a"/><stop offset="1" stop-color="#9a6a18"/></linearGradient>
+          <filter id="goo"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+          <radialGradient id="luz"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g id="celdas"></g>
+      </svg>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="ancho">
+    <h2>Hecha para quedarse en segundo plano</h2>
+    <p class="sub">Escuchás mientras trabajás o jugás, y está a un clic cuando la necesitás.</p>
+    <div class="grilla">
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h6M7 14.5h3"/></svg></div><h3>Mini reproductor</h3><p>Una tarjetita con la portada, la letra sincronizada y el volumen con la ruedita. Cerrala y la música sigue.</p></div>
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="7" rx="1.5"/></svg></div><h3>Video flotante</h3><p>El video en una ventanita encima de todo. Mientras jugás a pantalla completa, los clics pasan de largo.</p></div>
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>Todo en un lugar</h3><p>Elegí el servicio desde el panal, retomá lo último que viste y guardá cosas para ver después.</p></div>
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1"/><circle cx="12" cy="14" r="5"/></svg></div><h3>Liviana</h3><p>Cuando no la usás, se duerme y casi no ocupa memoria. Abrir YouTube en una pestaña gasta más.</p></div>
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Control desde el celular</h3><p>Pausá, pasá temas y cambiá el volumen desde el celu, y que tus amigos te pidan temas.</p></div>
+      <div class="func vidrio"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>Se actualiza sola</h3><p>Cuando hay una versión nueva, se instala sola mientras no está sonando nada. No tenés que hacer nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="ancho">
+    <h2>Instalarla lleva un minuto</h2>
+    <p class="sub">No necesita instalador ni permisos de administrador.</p>
+    <div class="pasos">
+      <div class="paso vidrio"><div><b>Descargá y descomprimí</b><p>Descomprimí la carpeta en Documentos, el Escritorio o Descargas. Evitá "Archivos de programa": ahí no se puede actualizar sola.</p></div></div>
+      <div class="paso vidrio"><div><b>Abrí JAIJA Player.exe</b><p>Si Windows dice "Windows protegió tu PC" es porque la app no está firmada: tocá <kbd>Más información</kbd> y después <kbd>Ejecutar de todas formas</kbd>.</p></div></div>
+      <div class="paso vidrio"><div><b>Iniciá sesión</b><p>Entrá con tus cuentas como en el navegador, o traé tus sesiones de Chrome o Brave con un clic desde la bienvenida.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="ancho">
+    <h2>Preguntas</h2>
+    <p class="sub">Lo que suelen preguntar antes de bajarla.</p>
+    <details class="vidrio"><summary>¿Es gratis?</summary><p>Sí. La app es gratis; cada servicio sigue siendo tu cuenta de siempre (por ejemplo, con YouTube Premium no ves anuncios).</p></details>
+    <details class="vidrio"><summary>¿Es seguro? ¿Por qué Windows me avisa?</summary><p>JAIJA Player abre las páginas oficiales de cada servicio, igual que un navegador; tus contraseñas quedan en tu PC. El aviso de Windows aparece con cualquier programa que no está firmado con un certificado pago.</p></details>
+    <details class="vidrio"><summary>¿Funciona en Mac o en el celular?</summary><p>Por ahora solo en Windows 10 y 11 de 64 bits.</p></details>
+    <details class="vidrio"><summary>¿Manda datos?</summary><p>Manda estadísticas anónimas de uso (qué servicios y funciones se usan y si algo falla) para mejorarla. Nunca lo que escuchás o mirás, ni tus cuentas.</p></details>
+  </div>
+</section>
+
+<div class="ancho">
+  <div class="final vidrio">
+    <h2>Probala</h2>
+    <p class="sub" style="margin:0">Son 2,5 MB y se actualiza sola.</p>
+    <div class="acciones"><a class="boton principal" href="descargas/JAIJA-Player.zip" download>Descargar JAIJA Player</a></div>
+  </div>
+  <footer>JAIJA Player · by JAIJA</footer>
+</div>
+
+<script>
+  // Versión publicada (la misma que usa la app para actualizarse).
+  fetch('latest.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+    if (d && d.version) document.getElementById('version').textContent = 'Versión ' + d.version + ' · Windows 10 y 11 · 64 bits · se actualiza sola';
+  }).catch(() => {});
+
+  // El panal de la app, como gotas que flotan.
+  const NS = 'http://www.w3.org/2000/svg';
+  const iconos = [
+    ['M9 18V5l12-2v13', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+    ['M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z', 'M10 9l5 3-5 3z'],
+    ['M4 5h16v14H4z', 'M8 5v14M16 5v14M4 9h4M16 9h4M4 15h4M16 15h4'],
+    ['M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M8 2l4 4 4-4'],
+    ['M4 4h16v11l-4 4h-4l-3 3v-3H4z', 'M11 8v4M15 8v4'],
+    ['M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+    ['M12 3v18M5 7l7-4 7 4'],
+  ];
+  const R = 58, ox = 200, oy = 200, dx = R * 1.78, dy = R * 1.54;
+  const lugares = [[0, 0], [dx, 0], [-dx, 0], [dx / 2, -dy], [-dx / 2, -dy], [dx / 2, dy], [-dx / 2, dy]];
+  const hex = (r) => { let d = ''; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); } return d + 'Z'; };
+  const capa = document.getElementById('celdas');
+  const goo = document.createElementNS(NS, 'g'); goo.setAttribute('filter', 'url(#goo)'); goo.setAttribute('opacity', '.55'); capa.appendChild(goo);
+  lugares.forEach(([x, y], i) => {
+    const gota = document.createElementNS(NS, 'path'); gota.setAttribute('d', hex(R + 6)); gota.setAttribute('fill', '#7c3aed');
+    gota.setAttribute('transform', `translate(${ox + x} ${oy + y})`); goo.appendChild(gota);
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${ox + x} ${oy + y})`);
+    const cel = document.createElementNS(NS, 'g'); cel.setAttribute('class', 'gota'); cel.style.animationDelay = (-i * 0.9) + 's';
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', hex(R)); p.setAttribute('fill', 'url(#g)');
+    p.setAttribute('stroke', i === 0 ? 'url(#b)' : 'rgba(255,255,255,.22)'); p.setAttribute('stroke-width', i === 0 ? '3' : '1.2'); p.setAttribute('stroke-linejoin', 'round');
+    const luz = document.createElementNS(NS, 'ellipse'); luz.setAttribute('cx', '-14'); luz.setAttribute('cy', '-22'); luz.setAttribute('rx', '30'); luz.setAttribute('ry', '14'); luz.setAttribute('fill', 'url(#luz)');
+    const ico = document.createElementNS(NS, 'g'); ico.setAttribute('transform', 'translate(-15 -15) scale(1.25)');
+    for (const d of iconos[i]) { const t = document.createElementNS(NS, 'path'); t.setAttribute('d', d); t.setAttribute('fill', 'none'); t.setAttribute('stroke', i === 0 ? '#f5d98f' : '#e9dcff'); t.setAttribute('stroke-width', '1.7'); t.setAttribute('stroke-linecap', 'round'); t.setAttribute('stroke-linejoin', 'round'); ico.appendChild(t); }
+    cel.append(p, luz, ico); g.appendChild(cel); capa.appendChild(g);
+  });
+</script>
+</body>
+</html>
