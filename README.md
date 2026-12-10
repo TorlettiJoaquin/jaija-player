@@ -7,6 +7,8 @@ Reproductor liviano para **YouTube Music, YouTube, Spotify, Crunchyroll y Netfli
 
 ## Descargar
 
+**Página:** https://jaija.torletti.net.ar
+
 **[⬇️ Descargar la última versión (zip)](https://github.com/TorlettiJoaquin/jaija-player/raw/main/descargas/JAIJA-Player.zip)**
 
 1. Descomprimí la carpeta en Documentos, el Escritorio o Descargas (no en "Archivos de programa": ahí no se puede actualizar sola).
