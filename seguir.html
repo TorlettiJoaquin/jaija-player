@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguir en JAIJA Player · botón para el navegador</title>
+<meta name="description" content="Un botón para la barra de marcadores: pasá el video que estás viendo en el navegador a JAIJA Player, en el mismo segundo.">
+<meta name="theme-color" content="#fbf9f4">
+<link rel="icon" href="icono.png">
+<style>
+  @font-face { font-family: Sora; src: url(web/sora-latin-300-normal.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: Sora; src: url(web/sora-latin-500-normal.woff2) format('woff2'); font-weight: 500 700; font-display: swap; }
+  @font-face { font-family: Unbounded; src: url(web/unbounded-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  :root { --blanco: #fbf9f4; --dorado: #c8931f; --dorado-tinta: #8a6210; --negro: #121016; --gris: #5d5866; --gris-claro: #8d8896; --linea: rgba(18,16,22,.09); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 300 16px/1.6 Sora, "Segoe UI", system-ui, sans-serif; color: var(--negro); -webkit-font-smoothing: antialiased; min-height: 100vh;
+    background: radial-gradient(60vw 50vw at 90% -10%, rgba(243,213,138,.55), transparent 60%), radial-gradient(40vw 35vw at -10% 40%, rgba(255,236,196,.7), transparent 65%), radial-gradient(30vw 25vw at 75% 90%, rgba(109,61,240,.07), transparent 70%), var(--blanco); }
+  .ancho { width: min(860px, calc(100% - 40px)); margin: 0 auto; }
+  .vidrio { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 30px 60px -30px rgba(60,40,10,.28), 0 8px 24px -12px rgba(18,16,22,.14); }
+  nav { padding: 22px 0; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font: 600 15px Unbounded, Sora, sans-serif; }
+  .marca img { width: 30px; }
+  .marca span { color: var(--dorado); }
+  h1 { font: 600 clamp(32px, 5vw, 56px)/1.05 Unbounded, Sora, sans-serif; letter-spacing: -.035em; margin: 50px 0 18px; max-width: 16ch; }
+  .bajada { color: var(--gris); font-size: 18px; max-width: 52ch; }
+  .zona { margin-top: 42px; border-radius: 30px; padding: 34px; display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; }
+  .boton { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--negro); cursor: grab; white-space: nowrap;
+    background: linear-gradient(180deg, #f8e2a4 0%, #e9bb52 55%, #d9a334 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 -2px 0 rgba(140,90,0,.25) inset, 0 14px 30px -12px rgba(200,147,31,.7); }
+  .boton img { width: 22px; }
+  .zona p { color: var(--gris); font-size: 15px; }
+  .zona b { color: var(--negro); }
+  .aviso { margin-top: 10px; font-size: 13.5px; color: var(--dorado-tinta); min-height: 1.4em; }
+  h2 { font: 600 22px/1.2 Unbounded, Sora, sans-serif; letter-spacing: -.02em; margin: 64px 0 18px; }
+  ol { list-style: none; counter-reset: p; border-top: 1px solid var(--linea); }
+  ol li { counter-increment: p; display: grid; grid-template-columns: 38px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linea); color: var(--gris); }
+  ol li::before { content: counter(p); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--negro); color: #f3d58a; font: 600 14px Unbounded, Sora, sans-serif; }
+  ol li b { color: var(--negro); }
+  kbd { font: 500 12px Sora, sans-serif; padding: 3px 8px; border-radius: 7px; background: #fff; border: 1px solid var(--linea); box-shadow: 0 2px 0 rgba(18,16,22,.08); color: var(--negro); white-space: nowrap; }
+  details { margin-top: 26px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 500; }
+  details p { color: var(--gris); font-size: 15px; padding-bottom: 12px; }
+  textarea { width: 100%; height: 92px; font: 12px/1.4 Consolas, monospace; padding: 12px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; resize: none; color: var(--negro); }
+  .copiar { margin: 10px 0 18px; padding: 9px 16px; border-radius: 999px; border: 0; background: var(--negro); color: #fff; font: 500 13px Sora, sans-serif; cursor: pointer; }
+  footer { padding: 60px 0 40px; font-size: 13px; color: var(--gris-claro); }
+  footer a { color: inherit; }
+  @media (max-width: 700px) { .zona { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="ancho"><a class="marca" href="./"><img src="icono.png" alt="">JAIJA <span>Player</span></a></nav>
+
+<main class="ancho">
+  <h1>Del navegador a JAIJA Player, en el mismo segundo</h1>
+  <p class="bajada">Un botón para tu barra de marcadores. Estás viendo algo en YouTube, Twitch, Netflix o Crunchyroll, lo tocás, la pestaña se pausa y sigue en JAIJA Player justo donde estabas.</p>
+
+  <div class="zona vidrio">
+    <a class="boton" id="boton" href="#" draggable="true"><img src="icono.png" alt="">Seguir en JAIJA Player</a>
+    <div>
+      <p><b>Arrastrá este botón a tu barra de marcadores.</b> No hace falta instalar nada: queda guardado como un favorito más.</p>
+      <p class="aviso" id="aviso"></p>
+    </div>
+  </div>
+
+  <h2>Cómo se usa</h2>
+  <ol>
+    <li><div><b>Mostrá la barra de marcadores</b> si no la ves: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> en Chrome, Edge o Brave.</div></li>
+    <li><div><b>Arrastrá el botón dorado</b> hasta esa barra y soltalo.</div></li>
+    <li><div><b>Abrí un video</b> en YouTube, YouTube Music, Twitch, Netflix o Crunchyroll y tocá <b>Seguir en JAIJA Player</b> en tu barra.</div></li>
+    <li><div>La primera vez el navegador pregunta si puede abrir JAIJA Player: marcá <b>"Permitir siempre"</b> y aceptá. Necesitás tener la versión 0.31 o más nueva.</div></li>
+  </ol>
+
+  <details>
+    <summary>¿No te deja arrastrarlo?</summary>
+    <p>Creá un favorito a mano: clic derecho en la barra de marcadores, <b>Agregar página</b>. De nombre poné "Seguir en JAIJA Player" y en la dirección pegá este código:</p>
+    <textarea id="codigo" readonly></textarea>
+    <button class="copiar" id="copiar">Copiar código</button>
+  </details>
+  <details>
+    <summary>¿Qué hace exactamente?</summary>
+    <p>Mira en qué segundo está el video de la pestaña, lo pausa y le pasa a JAIJA Player la dirección de esa página y ese segundo con un enlace <b>jaija://</b>. No lee nada más de la página ni manda datos a ningún lado. En los vivos de Twitch abre el canal en directo.</p>
+    <p>En Netflix y Crunchyroll tenés que tener la sesión iniciada también en JAIJA Player.</p>
+  </details>
+</main>
+
+<footer class="ancho"><a href="./">Descargar JAIJA Player</a> · hecho por JAIJA en Córdoba</footer>
+
+<script>
+  // El botón: busca el video más grande de la pestaña, toma el segundo, lo
+  // pausa y abre jaija://abrir?url=…&t=…
+  const codigo = "javascript:(()=>{const v=[...document.querySelectorAll('video')].filter(x=>x.readyState>0).sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];const t=v&&isFinite(v.duration)?Math.floor(v.currentTime):0;if(v&&!v.paused)v.pause();location.href='jaija://abrir?url='+encodeURIComponent(location.href)+'&t='+t})()";
+  const boton = document.getElementById('boton');
+  boton.setAttribute('href', codigo);
+  boton.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Acá no hace nada: arrastralo a la barra de marcadores y usalo estando en un video.';
+  });
+  document.getElementById('codigo').value = codigo;
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const b = document.getElementById('copiar');
+    try { await navigator.clipboard.writeText(codigo); b.textContent = 'Copiado'; }
+    catch (_) { document.getElementById('codigo').select(); b.textContent = 'Seleccionado: Ctrl + C'; }
+  });
+</script>
+</body>
+</html>
